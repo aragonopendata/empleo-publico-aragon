@@ -4,4 +4,6 @@ ingesta-BO/data
 ingesta-BO/articulos_errones.log
 
 .DS_Store
-__pycache__
+__pycache__ingesta-BO/state/
+ingesta-BO/backup/backup.sql
+*.pyc

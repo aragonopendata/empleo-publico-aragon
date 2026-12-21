@@ -290,7 +290,7 @@ def comprobar_cierres_pruebas_aceptacion(caso):
                 ruta_info = cwd / file
             elif '.txt' in file:
                 ruta_txt = cwd / file
-        conn = psycopg2.connect(dbname='empleo_publico_aragon', user='postgres', password='Postgres1', host='localhost', port=5432)
+        conn = psycopg2.connect(dbname='empleo_publico_aragon', user='postgres', password=os.getenv('DB_EMPLEO_PASS'), host='localhost', port=5432)
         cursor = conn.cursor()
         comprobar_cierre(ruta_txt, ruta_info, ruta_regex, ruta_auxiliar, conn, cursor)
         conn.close()

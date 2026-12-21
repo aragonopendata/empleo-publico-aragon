@@ -7,6 +7,8 @@ from datetime import datetime
 import calendar
 import locale
 
+import lista_negra
+
 from opentelemetry import trace
 
 # Configurar la localización
@@ -210,6 +212,11 @@ class IngestaAragon:
                         else:
                             texto = item.find(root_fc.find('./etiquetas_xml/auxiliares/texto').text).text.lower()
                             inicio_texto = texto[:int(len(texto)/3)]
+                            # Lista negra del cliente (16/12/2026), en titulo y texto completo
+                            motivo = lista_negra.motivo_descarte(tit, texto)
+                            if motivo:
+                                self.logger.info(f"{tipo}: apartado por lista negra, {motivo}: {tit[:150]}")
+                                continue
                             if self.encontrar_cadenas(tit.lower(), strings_no_empleo_bops) or self.encontrar_cadenas(inicio_texto.lower(), strings_no_empleo_bops) or \
                             self.encontrar_cadenas(tit.lower(), strings_no_empleo) or self.encontrar_cadenas(inicio_texto.lower(), strings_no_empleo) > 5:
                                 # Evitar artículos que no sean ofertas de empleo

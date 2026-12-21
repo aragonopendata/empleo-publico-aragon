@@ -497,7 +497,7 @@ def almacenar_pruebas_aceptacion(caso):
                 ruta_info = cwd / file
 
                 try:
-                    conn = psycopg2.connect(dbname='empleo_publico_aragon', user='postgres', password='Postgres1',
+                    conn = psycopg2.connect(dbname='empleo_publico_aragon', user='postgres', password=os.getenv('DB_EMPLEO_PASS'),
                                             host='localhost', port=5432)
                     almacenar(obtener_root_fichero(ruta_info), obtener_root_fichero(ruta_auxiliar), conn, file.split('.')[0])
                     conn.commit()
